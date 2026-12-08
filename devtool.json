@@ -8,7 +8,7 @@
 		"binary-tree",
 		"linked-list"
 	],
-	"coverage": 0,
+	"coverage": 100,
 	"devtoolVersion": "v0.0.0-20261208181651-5c3523451ad3",
 	"kind": "library",
 	"tools": {
