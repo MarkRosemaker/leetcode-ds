@@ -8,5 +8,6 @@
   next pointers (`Node{Val, Left, Right, Next}`). LeetCode calls all of them
   `Node`, so each needs a package of its own.
 - Build a list with a cycle or an intersection from the extra input that
-  carries it (141's `pos`, 160's `skipA`), once `leetcode-catalog` tells
-  such inputs apart from a solution's arguments.
+  carries it (141's `pos`, 160's `skipA`). `leetcode-catalog` marks such inputs as
+  `Setup` now, apart from a solution's arguments. For 160 it marks all five, so
+  that `listA` stands for the parameter `headA` still has to be told.

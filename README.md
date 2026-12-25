@@ -3,7 +3,10 @@
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/MarkRosemaker/leetcode-ds.svg)](https://pkg.go.dev/github.com/MarkRosemaker/leetcode-ds) ![Code Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-The data structures LeetCode hands to a solution, in LeetCode's own shapes:
+<h3 align="center">LeetCode's trees and lists, for solving its problems in your own editor.</h3>
+
+For whoever solves LeetCode's problems in Go with an editor and tests of their own:
+the data structures LeetCode hands to a solution, in LeetCode's own shapes,
 `binarytree` (TreeNode) and `linkedlist` (ListNode). Each builds from
 LeetCode's text format, such as `[1,null,2,3]`, and writes it back, so that
 tests read and compare values as LeetCode shows them. Their fields have
