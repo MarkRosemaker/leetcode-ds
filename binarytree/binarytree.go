@@ -21,9 +21,9 @@ type Node[T any] struct {
 	Right *Node[T]
 }
 
-// ErrCycle is the panic of Values, String and Equal on a tree that reaches
-// a node twice, which no tree does.
-var ErrCycle = errors.New("binarytree: a node is reached twice")
+// ErrCycle is the panic of Values, String and Equal on a tree with a node
+// below itself, which has no end.
+var ErrCycle = errors.New("binarytree: a node is below itself")
 
 // Parse builds a tree from LeetCode's text, such as [1,null,2,3].
 func Parse[T any](s string) (*Node[T], error) {
@@ -91,12 +91,17 @@ func newNode[T any](v *T) *Node[T] {
 }
 
 // Values returns the values in level order, nil for null, without trailing
-// nulls: what FromSlice takes. It panics with ErrCycle on a cycle.
+// nulls: what FromSlice takes. A subtree in two places, as a solution that
+// remembers its results builds for problem 894, is written in both. It panics
+// with ErrCycle on a cycle.
 func (n *Node[T]) Values() []*T {
+	if n.cyclic(map[*Node[T]]bool{}) {
+		panic(ErrCycle)
+	}
+
 	var (
 		vals  []*T
 		queue = []*Node[T]{n}
-		seen  = map[*Node[T]]bool{}
 	)
 
 	for len(queue) > 0 {
@@ -109,11 +114,6 @@ func (n *Node[T]) Values() []*T {
 			continue
 		}
 
-		if seen[cur] {
-			panic(ErrCycle)
-		}
-
-		seen[cur] = true
 		vals = append(vals, &cur.Val)
 		queue = append(queue, cur.Left, cur.Right)
 	}
@@ -123,6 +123,27 @@ func (n *Node[T]) Values() []*T {
 	}
 
 	return vals
+}
+
+// cyclic reports whether a node of the tree is below itself. The map says of
+// each node visited whether it is above n.
+func (n *Node[T]) cyclic(above map[*Node[T]]bool) bool {
+	if n == nil {
+		return false
+	}
+
+	if isAbove, visited := above[n]; visited {
+		return isAbove
+	}
+
+	above[n] = true
+	if n.Left.cyclic(above) || n.Right.cyclic(above) {
+		return true
+	}
+
+	above[n] = false
+
+	return false
 }
 
 // String writes the tree in LeetCode's text format, such as [1,null,2,3],

@@ -99,6 +99,18 @@ func TestCycle(t *testing.T) {
 	assert.PanicsWithValue(t, binarytree.ErrCycle, func() { _ = root.String() })
 }
 
+// TestSharedSubtree has one subtree in two places, as a solution to problem 894 that remembers its results does.
+func TestSharedSubtree(t *testing.T) {
+	t.Parallel()
+
+	leaf := &TreeNode{}
+	three := &TreeNode{Left: leaf, Right: leaf}
+	seven := &TreeNode{Left: three, Right: three}
+
+	assert.Equal(t, "[0,0,0,0,0,0,0]", seven.String())
+	assert.True(t, seven.Equal(binarytree.MustParse[int]("[0,0,0,0,0,0,0]")))
+}
+
 func TestString_unformattable(t *testing.T) {
 	t.Parallel()
 

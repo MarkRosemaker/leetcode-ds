@@ -1,5 +1,5 @@
 {
-	"description": "LeetCode's data structures for Go: binary trees, linked lists and more, built from and compared against LeetCode's own text format.",
+	"description": "LeetCode's data structures for Go: binary trees and linked lists, built from and compared against LeetCode's own text format.",
 	"topics": [
 		"leetcode",
 		"go",
@@ -9,7 +9,8 @@
 		"linked-list"
 	],
 	"coverage": 100,
-	"devtoolVersion": "v0.0.0-20261224221952-8eef931b102f",
+	"devtoolVersion": "v0.0.0-20261225101955-139e50796cf1",
+	"reviewed": "2026-12-25T16:25:09Z",
 	"kind": "library",
 	"tools": {
 		"golangci-lint": "v2.16.0",
