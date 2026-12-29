@@ -9,9 +9,9 @@
 		"linked-list"
 	],
 	"coverage": 100,
-	"devtoolVersion": "v0.0.0-20261225195334-8162d6163ceb",
-	"reviewed": "2026-12-25T16:25:09Z",
+	"devtoolVersion": "v0.0.0-20261229175636-f76dfc8bb70b",
 	"kind": "library",
+	"reviewed": "2026-12-25T16:25:09Z",
 	"tools": {
 		"golangci-lint": "v2.16.0",
 		"govulncheck": "v1.11.0",
